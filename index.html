@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Netlify Sites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Quattrocento+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -11,243 +14,363 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Quattrocento Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif;
+            --font-ui: 'Anonymous Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+            /* Colors from style tile */
+            --color-primary: #d96e1f;
+            --color-text: #2e272f;
+            --color-bg-dark: #39313b;
+            --color-bg-light: #f8f7f5;
+
+            /* Accents A (orange) */
+            --color-accent-a-1: #d96e1f;
+            --color-accent-a-2: #dd7d35;
+            --color-accent-a-3: #e18b4c;
+            --color-accent-a-4: #e49a62;
+
+            /* Accents B (blue) */
+            --color-accent-b-1: #516285;
+            --color-accent-b-2: #414e6a;
+            --color-accent-b-3: #74819d;
+            --color-accent-b-4: #97a1b6;
+
+            /* Neutrals (tan) for peripheral info */
+            --color-neutral-1: #bd967a;
+            --color-neutral-2: #d2a787;
+            --color-neutral-3: #dbb99f;
+            --color-neutral-4: #e4cab7;
+            --color-neutral-5: #eddccf;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            color: #111;
+            background: #ffffff;
             min-height: 100vh;
-            padding: 20px;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 760px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            overflow: hidden;
+            padding: 32px 16px;
         }
 
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
+            text-align: left;
+            margin-bottom: 20px;
         }
 
         .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            font-weight: 700;
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: var(--font-display);
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
         }
 
         .header p {
-            font-size: 1.1rem;
-            opacity: 0.9;
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 400;
+            font-family: var(--font-body);
         }
 
+        /* Hide dashboard-like stats; keep DOM for now */
         .stats {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-top: 30px;
+            display: none;
         }
 
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 2rem;
-            font-weight: bold;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.9rem;
-            opacity: 0.8;
-        }
-
-        .content {
-            padding: 40px;
-        }
-
+        /* Filters as simple text links */
         .filters {
             display: flex;
-            gap: 15px;
-            margin-bottom: 30px;
+            gap: 12px;
+            margin: 16px 0 12px;
             flex-wrap: wrap;
+            justify-content: flex-start;
         }
 
         .filter-btn {
-            padding: 10px 20px;
-            border: 2px solid #667eea;
-            background: white;
-            color: #667eea;
-            border-radius: 25px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #555;
             cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
+            transition: color 0.15s ease;
+            font-size: 0.875rem;
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
 
-        .filter-btn:hover,
+        .filter-btn:hover {
+            color: #111;
+        }
+
         .filter-btn.active {
-            background: #667eea;
-            color: white;
+            color: #111;
+            text-decoration-thickness: 2px;
         }
 
+        /* Minimal search */
         .search-box {
             width: 100%;
-            padding: 15px 20px;
-            border: 2px solid #e1e5e9;
-            border-radius: 10px;
-            font-size: 1rem;
-            margin-bottom: 30px;
-            transition: border-color 0.3s ease;
+            max-width: 100%;
+            margin: 0 0 16px;
+            padding: 8px 0;
+            border: none;
+            border-bottom: 1px solid #e6e6e6;
+            border-radius: 0;
+            font-size: 0.95rem;
+            background: transparent;
+            transition: border-color 0.2s ease;
         }
 
         .search-box:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #111;
         }
 
-        .sites-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 20px;
+        .categories {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
         }
 
-        .site-card {
-            border: 1px solid #e1e5e9;
-            border-radius: 15px;
-            padding: 25px;
-            transition: all 0.3s ease;
-            background: white;
-            position: relative;
-            overflow: hidden;
+        /* Category as a simple section */
+        .category {
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+            box-shadow: none;
+            border: none;
         }
 
-        .site-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-color: #667eea;
-        }
-
-        .site-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-        }
-
-        .site-name {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: #2d3748;
-        }
-
-        .site-url {
-            color: #667eea;
-            text-decoration: none;
-            font-weight: 500;
-            word-break: break-all;
+        .category-header {
             display: block;
-            margin-bottom: 15px;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #eeeeee;
         }
 
-        .site-url:hover {
+        .category-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+            color: var(--color-accent-b-1);
+            margin: 0;
+        }
+
+        /* Optional: vary heading colors by section order */
+        .category:nth-of-type(1) .category-title { color: var(--color-accent-b-1); }
+        .category:nth-of-type(2) .category-title { color: var(--color-accent-a-2); }
+        .category:nth-of-type(3) .category-title { color: var(--color-accent-b-3); }
+        .category:nth-of-type(4) .category-title { color: var(--color-accent-a-3); }
+        .category:nth-of-type(5) .category-title { color: var(--color-accent-b-4); }
+        .category:nth-of-type(6) .category-title { color: var(--color-accent-a-4); }
+        .category:nth-of-type(7) .category-title { color: var(--color-accent-b-2); }
+
+        .category-count {
+            display: inline-block;
+            margin-left: 8px;
+            color: #888;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        .sites-list {
+            display: block;
+        }
+
+        /* Compact, blog-like list items using details/summary */
+        .site-item {
+            border-bottom: 1px dashed #eaeaea;
+            padding: 2px 0;
+        }
+
+        .site-item:last-child {
+            border-bottom: none;
+        }
+
+        .site-item summary {
+            list-style: none;
+            cursor: pointer;
+            display: block;
+            user-select: none;
+        }
+
+        .site-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* The visible, compact line (URL as the "title") */
+        .site-item summary .site-url {
+            color: #0b3d91;
+            text-decoration: none;
+            font-size: 0.95rem;
+            word-break: break-all;
+            display: inline-block;
+            padding: 2px 0;
+            font-family: var(--font-body);
+        }
+
+        .site-item summary .site-url:hover,
+        .site-item[open] summary .site-url {
             text-decoration: underline;
         }
 
+        /* Expanded content */
+        .site-details {
+            padding: 6px 0 8px 0;
+            color: #444;
+            font-size: 0.875rem;
+            font-family: var(--font-body);
+        }
+
+        .site-title {
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #111;
+            font-size: 0.95rem;
+            font-family: var(--font-display);
+        }
+
         .site-meta {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: #555;
+            font-family: var(--font-body);
         }
 
         .meta-item {
-            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .meta-label {
-            font-weight: 600;
-            color: #4a5568;
-            display: block;
-            margin-bottom: 5px;
+            font-weight: 500;
+            color: #444;
+            font-family: var(--font-ui);
         }
 
-        .meta-value {
-            color: #718096;
+        .status-badge {
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0;
+            color: #555;
+            background: #f6f6f6;
+            border: 1px solid #e6e6e6;
+            font-family: var(--font-ui);
+        }
+        
+        .font-display {
+            font-family: var(--font-display);
+        }
+        
+        .font-body {
+            font-family: var(--font-body);
+        }
+        
+        .font-ui {
+            font-family: var(--font-ui);
+        }
+
+        /* Footer listing styles */
+        .style-footer {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid #eeeeee;
+            color: #555;
+            font-size: 0.85rem;
+        }
+        .style-footer h3 {
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--color-accent-b-1);
+        }
+        .style-footer .tokens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .style-footer .color-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.6;
+        }
+        .style-footer .color-swatch {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            border: 1px solid #e6e6e6;
+            flex: 0 0 14px;
         }
 
         .repo-link {
-            display: inline-block;
-            padding: 8px 15px;
-            background: #f7fafc;
-            color: #4a5568;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            margin-top: 10px;
-            transition: background 0.3s ease;
+            color: #222;
+            text-decoration: underline;
+            font-size: 0.875rem;
+            font-weight: 400;
+            padding: 0;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            font-family: var(--font-ui);
         }
 
         .repo-link:hover {
-            background: #edf2f7;
+            color: #000;
+            text-decoration-thickness: 2px;
         }
 
         .no-repo {
-            color: #a0aec0;
+            color: #999;
+            font-size: 0.85rem;
             font-style: italic;
-            font-size: 0.9rem;
         }
 
-        .last-updated {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: #667eea;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: 500;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 40px;
-            color: #718096;
-        }
-
+        .loading,
         .no-results {
-            text-align: center;
-            padding: 40px;
-            color: #718096;
+            text-align: left;
+            padding: 20px 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .category:empty {
+            display: none;
         }
 
         @media (max-width: 768px) {
+            .container {
+                padding: 24px 14px;
+            }
+
             .header h1 {
-                font-size: 2rem;
+                font-size: 1.75rem;
             }
-            
-            .stats {
-                flex-direction: column;
-                gap: 20px;
+
+            .site-item summary .site-url {
+                font-size: 0.95rem;
             }
-            
-            .sites-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .site-meta {
-                grid-template-columns: 1fr;
+
+            .site-details {
+                font-size: 0.9rem;
             }
         }
     </style>
@@ -273,25 +396,116 @@
             </div>
         </div>
 
-        <div class="content">
-            <div class="filters">
-                <button class="filter-btn active" data-filter="all">All Sites</button>
-                <button class="filter-btn" data-filter="recent">Recently Updated</button>
-                <button class="filter-btn" data-filter="with-repo">With Repository</button>
-                <button class="filter-btn" data-filter="custom-domain">Custom Domains</button>
-            </div>
-
-            <input type="text" class="search-box" placeholder="Search sites by name or URL..." id="search-input">
-
-            <div id="sites-container">
-                <div class="loading">Loading sites...</div>
-            </div>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Sites</button>
+            <button class="filter-btn" data-filter="recent">Recently Updated</button>
+            <button class="filter-btn" data-filter="with-repo">With Repository</button>
+            <button class="filter-btn" data-filter="custom-domain">Custom Domains</button>
         </div>
+
+        <input type="text" class="search-box" placeholder="Search sites by name or URL..." id="search-input">
+
+        <div id="sites-container">
+            <div class="loading">Loading sites...</div>
+        </div>
+        <footer class="style-footer">
+            <h3>Styles</h3>
+            <div class="tokens">
+                <div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-primary);"></span> Primary: var(--color-primary) #d96e1f</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-accent-a-2);"></span> Accent A2: var(--color-accent-a-2) #dd7d35</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-accent-a-3);"></span> Accent A3: var(--color-accent-a-3) #e18b4c</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-accent-a-4);"></span> Accent A4: var(--color-accent-a-4) #e49a62</div>
+                </div>
+                <div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-accent-b-1);"></span> Accent B1: var(--color-accent-b-1) #516285</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-accent-b-2);"></span> Accent B2: var(--color-accent-b-2) #414e6a</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-accent-b-3);"></span> Accent B3: var(--color-accent-b-3) #74819d</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-accent-b-4);"></span> Accent B4: var(--color-accent-b-4) #97a1b6</div>
+                </div>
+                <div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-neutral-1);"></span> Neutral 1: var(--color-neutral-1) #bd967a</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-neutral-2);"></span> Neutral 2: var(--color-neutral-2) #d2a787</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-neutral-3);"></span> Neutral 3: var(--color-neutral-3) #dbb99f</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-neutral-4);"></span> Neutral 4: var(--color-neutral-4) #e4cab7</div>
+                    <div class="color-item"><span class="color-swatch" style="background: var(--color-neutral-5);"></span> Neutral 5: var(--color-neutral-5) #eddccf</div>
+                </div>
+                <div>
+                    <div>Fonts:</div>
+                    <div>Display: Playfair Display (700–900)</div>
+                    <div>Body: Quattrocento Sans (400, 700, italics)</div>
+                    <div>UI: Anonymous Pro (400, 700)</div>
+                </div>
+            </div>
+        </footer>
     </div>
 
     <script>
         let allSites = [];
         let filteredSites = [];
+
+        // Categorize sites
+        function categorizeSites(sites) {
+            const categories = {
+                'Recent Projects': [],
+                'Personal Projects': [],
+                'Foundations Design': [],
+                'Vibing Digital': [],
+                'Client Work': [],
+                'Tools & APIs': [],
+                'Other': []
+            };
+
+            sites.forEach(site => {
+                const url = site.url.toLowerCase();
+                const name = site.name.toLowerCase();
+                
+                // Recent projects (2025)
+                if (new Date(site.created_at).getFullYear() === 2025) {
+                    categories['Recent Projects'].push(site);
+                }
+                // Personal projects
+                else if (url.includes('earlman.me') || url.includes('earljman.dev') || 
+                         name.includes('earl') || name.includes('me-dev')) {
+                    categories['Personal Projects'].push(site);
+                }
+                // Foundations Design
+                else if (url.includes('foundations.design') || url.includes('foundations.dev')) {
+                    categories['Foundations Design'].push(site);
+                }
+                // Vibing Digital
+                else if (url.includes('vibing.digital')) {
+                    categories['Vibing Digital'].push(site);
+                }
+                // Client work (specific client domains)
+                else if (url.includes('janemilym.com') || url.includes('yasminemusic.com') || 
+                         url.includes('jisoo.design') || url.includes('hardroadgraphics.com') ||
+                         url.includes('clovershirtshop.com') || url.includes('leelawoffices') ||
+                         url.includes('metallawgroup') || url.includes('gaeczvx.art') ||
+                         url.includes('twozero.info') || url.includes('tothemomswholove.us')) {
+                    categories['Client Work'].push(site);
+                }
+                // Tools & APIs
+                else if (name.includes('api') || name.includes('generator') || 
+                         name.includes('screenshot') || name.includes('icon') ||
+                         name.includes('budget') || name.includes('docs')) {
+                    categories['Tools & APIs'].push(site);
+                }
+                // Everything else
+                else {
+                    categories['Other'].push(site);
+                }
+            });
+
+            // Remove empty categories
+            Object.keys(categories).forEach(key => {
+                if (categories[key].length === 0) {
+                    delete categories[key];
+                }
+            });
+
+            return categories;
+        }
 
         // Load and display sites
         async function loadSites() {
@@ -329,59 +543,60 @@
                 return;
             }
 
-            const sitesHTML = filteredSites.map(site => {
-                const createdDate = new Date(site.created_at).toLocaleDateString();
-                const updatedDate = new Date(site.updated_at).toLocaleDateString();
-                const lastDeployDate = site.last_deploy_at ? new Date(site.last_deploy_at).toLocaleDateString() : 'N/A';
-                const timeSinceUpdate = getTimeSince(new Date(site.updated_at));
+            const categories = categorizeSites(filteredSites);
+            
+            const categoriesHTML = Object.entries(categories).map(([categoryName, sites]) => {
+                const sitesHTML = sites.map(site => {
+                    const createdDate = new Date(site.created_at).toLocaleDateString();
+                    const updatedDate = new Date(site.updated_at).toLocaleDateString();
+                    const lastDeployDate = site.last_deploy_at ? new Date(site.last_deploy_at).toLocaleDateString() : 'N/A';
+
+                    return `
+                        <details class="site-item">
+                            <summary>
+                                <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="site-url">${site.url}</a>
+                            </summary>
+                            <div class="site-details">
+                                <div class="site-title">${site.name}</div>
+                                <div class="site-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Updated:</span>
+                                        <span>${updatedDate}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Created:</span>
+                                        <span>${createdDate}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Last deploy:</span>
+                                        <span>${lastDeployDate}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="status-badge">${site.state}</span>
+                                    </div>
+                                    ${site.repo_url ? 
+                                        `<a href="${site.repo_url}" target="_blank" rel="noopener noreferrer" class="repo-link">Repository</a>` :
+                                        `<span class="no-repo">No repository</span>`
+                                    }
+                                </div>
+                            </div>
+                        </details>
+                    `;
+                }).join('');
 
                 return `
-                    <div class="site-card">
-                        <div class="last-updated">${timeSinceUpdate}</div>
-                        <div class="site-name">${site.name}</div>
-                        <a href="${site.url}" target="_blank" class="site-url">${site.url}</a>
-                        
-                        <div class="site-meta">
-                            <div class="meta-item">
-                                <span class="meta-label">Created</span>
-                                <span class="meta-value">${createdDate}</span>
-                            </div>
-                            <div class="meta-item">
-                                <span class="meta-label">Last Updated</span>
-                                <span class="meta-value">${updatedDate}</span>
-                            </div>
-                            <div class="meta-item">
-                                <span class="meta-label">Last Deploy</span>
-                                <span class="meta-value">${lastDeployDate}</span>
-                            </div>
-                            <div class="meta-item">
-                                <span class="meta-label">Status</span>
-                                <span class="meta-value">${site.state}</span>
-                            </div>
+                    <div class="category">
+                        <div class="category-header">
+                            <h2 class="category-title">${categoryName}</h2>
                         </div>
-
-                        ${site.repo_url ? 
-                            `<a href="${site.repo_url}" target="_blank" class="repo-link">View Repository</a>` :
-                            `<span class="no-repo">No repository linked</span>`
-                        }
+                        <div class="sites-list">
+                            ${sitesHTML}
+                        </div>
                     </div>
                 `;
             }).join('');
 
-            container.innerHTML = `<div class="sites-grid">${sitesHTML}</div>`;
-        }
-
-        function getTimeSince(date) {
-            const now = new Date();
-            const diffInMs = now - date;
-            const diffInDays = Math.floor(diffInMs / (1000 * 60 * 60 * 24));
-            
-            if (diffInDays === 0) return 'Today';
-            if (diffInDays === 1) return 'Yesterday';
-            if (diffInDays < 7) return `${diffInDays} days ago`;
-            if (diffInDays < 30) return `${Math.floor(diffInDays / 7)} weeks ago`;
-            if (diffInDays < 365) return `${Math.floor(diffInDays / 30)} months ago`;
-            return `${Math.floor(diffInDays / 365)} years ago`;
+            container.innerHTML = `<div class="categories">${categoriesHTML}</div>`;
         }
 
         function filterSites(filter) {
