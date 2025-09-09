@@ -3,10 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "license": "MIT",
-  "description": "Static site listing Netlify sites with serverless refresh via Netlify Functions and Blobs",
-  "dependencies": {
-    "@netlify/blobs": "^6.4.0"
-  }
+  "description": "Static site listing Netlify sites using a local JSON file",
+  "dependencies": {}
 }
 
 

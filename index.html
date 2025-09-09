@@ -380,9 +380,7 @@
         <div class="header">
             <h1>My Netlify Sites</h1>
             <p>A comprehensive list of all my deployed sites and their status</p>
-            <div style="margin-top:8px;">
-                <button id="refresh-btn" class="filter-btn">Refresh data</button>
-            </div>
+            
             <div class="stats">
                 <div class="stat">
                     <span class="stat-number" id="total-sites">-</span>
@@ -513,7 +511,7 @@
         // Load and display sites
         async function loadSites() {
             try {
-                const response = await fetch('/api/sites');
+                const response = await fetch('./sites-processed.json', { cache: 'no-store' });
                 allSites = await response.json();
                 filteredSites = [...allSites];
                 
@@ -524,26 +522,6 @@
                 document.getElementById('sites-container').innerHTML = 
                     '<div class="no-results">Error loading sites data. Please check the console.</div>';
                 console.error('Error loading sites:', error);
-            }
-        }
-
-        // Trigger server-side refresh and reload list
-        async function refreshSites() {
-            const btn = document.getElementById('refresh-btn');
-            if (!btn) return;
-            btn.disabled = true;
-            const original = btn.textContent;
-            btn.textContent = 'Refreshing...';
-            try {
-                const res = await fetch('/api/refresh-sites', { method: 'POST' });
-                if (!res.ok) throw new Error('Refresh failed');
-                await loadSites();
-            } catch (e) {
-                alert('Failed to refresh sites. See console.');
-                console.error(e);
-            } finally {
-                btn.textContent = original;
-                btn.disabled = false;
             }
         }
 
@@ -663,12 +641,6 @@
                 filterSites(activeFilter);
             });
 
-            // Refresh button
-            const refreshBtn = document.getElementById('refresh-btn');
-            if (refreshBtn && !refreshBtn.dataset.bound) {
-                refreshBtn.dataset.bound = '1';
-                refreshBtn.addEventListener('click', refreshSites);
-            }
         }
 
         // Initialize the page
